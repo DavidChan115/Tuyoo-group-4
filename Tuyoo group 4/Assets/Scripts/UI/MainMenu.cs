@@ -9,7 +9,7 @@ public class MainMenu : MonoBehaviour
     {
         PlayerPrefs.DeleteKey("LastLevel");
         PlayerPrefs.Save();
-        SceneTransition.Instance.TransitionToScene("SampleScene", SceneTransition.GetLevelDisplayName("SampleScene"));
+        SceneTransition.Instance.TransitionToScene("Tutorial", SceneTransition.GetLevelDisplayName("Tutorial"));
     }
 
     public void LoadGame()
@@ -20,13 +20,13 @@ public class MainMenu : MonoBehaviour
 
         if (!string.IsNullOrEmpty(lastLevel))
         {
-            targetScene = lastLevel;
-            displayName = SceneTransition.GetLevelDisplayName(lastLevel);
+            targetScene = SceneTransition.ResolveSceneName(lastLevel);
+            displayName = SceneTransition.GetLevelDisplayName(targetScene);
         }
         else
         {
-            targetScene = "SampleScene";
-            displayName = SceneTransition.GetLevelDisplayName("SampleScene");
+            targetScene = "Tutorial";
+            displayName = SceneTransition.GetLevelDisplayName("Tutorial");
         }
 
         SceneTransition.Instance.TransitionToScene(targetScene, displayName);

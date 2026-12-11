@@ -4,9 +4,9 @@ using UnityEngine.Rendering.Universal;
 
 public class SaturationController : MonoBehaviour
 {
-    [Tooltip("Starting saturation. -100 = full B&W, 0 = full color, -50 = muted.")]
+    [Tooltip("Starting saturation. -100 = full black and white, 0 = full colour.")]
     [Range(-100, 0)]
-    [SerializeField]public float startSaturation = -80f;
+    [SerializeField]public float startSaturation = -100f;
 
     [Tooltip("Seconds to transition from B&W to full color.")]
     public float transitionDuration = 2f;

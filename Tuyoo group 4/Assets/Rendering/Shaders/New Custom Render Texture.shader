@@ -2,7 +2,9 @@ Shader "Custom/InvertedSkybox"
 {
     Properties
     {
-        _Cubemap ("Cubemap", CUBE) = "" {}
+        _Cubemap ("Day Cubemap", CUBE) = "" {}
+        _NightCubemap ("Night Cubemap", CUBE) = "" {}
+        _Blend ("Day Blend", Range(0,1)) = 1
         _Tint ("Tint", Color) = (1,1,1,1)
     }
     SubShader
@@ -18,6 +20,8 @@ Shader "Custom/InvertedSkybox"
             #include "UnityCG.cginc"
 
             samplerCUBE _Cubemap;
+            samplerCUBE _NightCubemap;
+            float _Blend;
             float4 _Tint;
 
             struct appdata { float4 vertex : POSITION; };
@@ -33,7 +37,9 @@ Shader "Custom/InvertedSkybox"
 
             fixed4 frag (v2f i) : SV_Target
             {
-                return texCUBE(_Cubemap, i.texcoord) * _Tint;
+                fixed4 day = texCUBE(_Cubemap, i.texcoord);
+                fixed4 night = texCUBE(_NightCubemap, i.texcoord);
+                return lerp(night, day, _Blend) * _Tint;
             }
             ENDCG
         }

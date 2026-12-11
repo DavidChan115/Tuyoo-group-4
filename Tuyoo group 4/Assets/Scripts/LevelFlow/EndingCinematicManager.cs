@@ -17,8 +17,14 @@ public class EndingCinematicManager : MonoBehaviour
     public AnimationCurve movementCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
     [Header("UI")]
-    [Tooltip("Reference to the ending UI panel. It will be hidden during the camera transition and shown once the camera reaches its target.")]
+    [Tooltip("Reference to the ending UI panel. It stays hidden until the delay below, then fades in.")]
     public GameObject endUIPanel;
+
+    [Tooltip("Seconds after the player reaches the endpoint before the ending UI starts fading in.")]
+    public float uiAppearDelay = 2.5f;
+
+    [Tooltip("How long the ending UI takes to fade in. Its buttons stay unclickable until the fade finishes.")]
+    public float uiFadeDuration = 2f;
 
     private Coroutine activeTransition;
 
@@ -68,10 +74,12 @@ public class EndingCinematicManager : MonoBehaviour
             yield break;
         }
 
+        Coroutine uiFade = null;
         if (endUIPanel != null)
         {
             endUIPanel.SetActive(false);
-            Debug.Log("[Cinematic] End UI panel hidden until transition completes.");
+            uiFade = StartCoroutine(ShowEndUIAfterDelay());
+            Debug.Log("[Cinematic] End UI panel fades in after " + uiAppearDelay + "s.");
         }
 
         PlayerController playerController = FindObjectOfType<PlayerController>();
@@ -124,12 +132,46 @@ public class EndingCinematicManager : MonoBehaviour
 
         Debug.Log("[Cinematic] Transition complete.");
 
-        if (endUIPanel != null)
-        {
-            endUIPanel.SetActive(true);
-            Debug.Log("[Cinematic] End UI panel shown.");
-        }
+        if (uiFade != null)
+            yield return uiFade;
 
         activeTransition = null;
+    }
+
+    private IEnumerator ShowEndUIAfterDelay()
+    {
+        if (uiAppearDelay > 0f)
+            yield return new WaitForSeconds(uiAppearDelay);
+
+        yield return FadeInEndUI();
+    }
+
+    private IEnumerator FadeInEndUI()
+    {
+        CanvasGroup group = endUIPanel.GetComponent<CanvasGroup>();
+        if (group == null)
+            group = endUIPanel.AddComponent<CanvasGroup>();
+
+        group.alpha = 0f;
+        // The panel is clickable only once it is fully visible.
+        group.interactable = false;
+        group.blocksRaycasts = false;
+        endUIPanel.SetActive(true);
+
+        Debug.Log("[Cinematic] End UI panel fading in over " + uiFadeDuration + "s.");
+
+        float elapsed = 0f;
+        while (elapsed < uiFadeDuration)
+        {
+            elapsed += Time.deltaTime;
+            group.alpha = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / uiFadeDuration));
+            yield return null;
+        }
+
+        group.alpha = 1f;
+        group.interactable = true;
+        group.blocksRaycasts = true;
+
+        Debug.Log("[Cinematic] End UI panel shown and interactive.");
     }
 }

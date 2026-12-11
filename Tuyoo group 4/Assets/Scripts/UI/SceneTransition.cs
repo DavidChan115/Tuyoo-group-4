@@ -80,20 +80,35 @@ public class SceneTransition : MonoBehaviour
 
     public static string GetLevelDisplayName(string sceneName)
     {
+        switch (ResolveSceneName(sceneName))
+        {
+            case "Tutorial": return "Tutorial: Step on the Shadow";
+            case "Level 1":  return "Level 1: Multi Shadows";
+            case "Level 2":  return "Level 2: Movable Objects";
+            case "Level 3":  return "Level 3: Mirror Reflection";
+            case "Level 4":  return "Level 4: Chain Reflection";
+            default:         return sceneName;
+        }
+    }
+
+    // Saves written before the scenes were renamed still hold the old names,
+    // so map those onto the current ones rather than failing to load.
+    public static string ResolveSceneName(string sceneName)
+    {
         switch (sceneName)
         {
-            case "SampleScene": return "Tutorial: Step on the Shadow";
-            case "level2":      return "Level 1: Multi Shadows";
-            case "Real level2": return "Level 2: Movable Objects";
-            case "Level3":      return "Level 3: Mirror Reflection";
-            case "Level4":      return "Level 4: Chain Reflection";
+            case "SampleScene": return "Tutorial";
+            case "level2":      return "Level 1";
+            case "Real level2": return "Level 2";
+            case "Level3":      return "Level 3";
+            case "Level4":      return "Level 4";
             default:            return sceneName;
         }
     }
 
     public void TransitionToScene(string sceneName, string levelDisplayName)
     {
-        StartCoroutine(Transition(sceneName, levelDisplayName));
+        StartCoroutine(Transition(ResolveSceneName(sceneName), levelDisplayName));
     }
 
     IEnumerator Transition(string sceneName, string displayName)

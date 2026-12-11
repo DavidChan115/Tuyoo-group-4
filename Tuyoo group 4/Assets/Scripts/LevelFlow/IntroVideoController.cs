@@ -8,7 +8,7 @@ public class IntroVideoController : MonoBehaviour
     public VideoPlayer videoPlayer;
 
     [Header("Next Scene")]
-    public string nextSceneName = "SampleScene";
+    public string nextSceneName = "Tutorial";
 
     [Header("Timeout")]
     [Tooltip("Max seconds to wait for video preparation before giving up.")]
