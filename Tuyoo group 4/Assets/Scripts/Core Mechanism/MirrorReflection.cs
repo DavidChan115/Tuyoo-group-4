@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(BoxCollider))]
@@ -62,8 +63,21 @@ public class MirrorReflection : MonoBehaviour
     /// <summary>The spotlight this mirror drives (custom or auto-created).</summary>
     public Light ReflectionLight => spotLight;
 
+    public static readonly List<MirrorReflection> All = new List<MirrorReflection>();
+
     // Track which source is active this frame (for gizmos)
     private Transform activeSource;
+
+    void OnEnable()
+    {
+        if (!All.Contains(this))
+            All.Add(this);
+    }
+
+    void OnDisable()
+    {
+        All.Remove(this);
+    }
 
     void Awake()
     {
@@ -88,6 +102,11 @@ public class MirrorReflection : MonoBehaviour
     void Update()
     {
         ApplySurfaceDisplay();
+
+        // A LightPathBeam traces the bounce chain and drives every mirror it
+        // hits, so this independent per-mirror cone test would fight it.
+        if (LightPathBeam.Instance != null)
+            return;
 
         if (lightSources == null || lightSources.Length == 0 || spotLight == null)
         {
@@ -184,10 +203,137 @@ public class MirrorReflection : MonoBehaviour
         DisableReflection();
     }
 
-    void DisableReflection()
+    public void DisableReflection()
     {
+        if (spotLight == null)
+            return;
+
         spotLight.intensity = 0f;
         spotLight.enabled = false;
+        activeSource = null;
+    }
+
+    public bool IsReflectiveHit(RaycastHit hit)
+    {
+        Vector3 faceNormal = GetFaceNormal();
+        return Vector3.Dot(hit.normal, faceNormal) > 0.35f;
+    }
+
+    /// <summary>
+    /// True when any part of the spotlight cone touches this reflective face:
+    /// the range just reaches it, or the mirror sits fully inside the cone.
+    /// False only when the whole cone misses the face.
+    /// </summary>
+    public bool TryGetConeContact(Vector3 origin, Vector3 forward, float range, float spotAngleDegrees, out Vector3 contact)
+    {
+        contact = default;
+        if (range <= 0.05f)
+            return false;
+
+        if (forward.sqrMagnitude < 0.0001f)
+            return false;
+        forward.Normalize();
+
+        Vector3 faceCenter = GetFaceCenter();
+        Vector3 faceNormal = GetFaceNormal();
+        // Lights behind the glass do not reflect.
+        if (Vector3.Dot(faceNormal, origin - faceCenter) <= 0.02f)
+            return false;
+
+        Vector3 up, right;
+        GetFaceTangents(faceNormal, out up, out right);
+        float halfW, halfH;
+        GetFaceHalfExtents(out halfW, out halfH);
+
+        // The centre ray lands on the glass. That is the beam point.
+        float denom = Vector3.Dot(forward, faceNormal);
+        if (Mathf.Abs(denom) > 0.0001f)
+        {
+            float t = Vector3.Dot(faceCenter - origin, faceNormal) / denom;
+            if (t > 0.02f && t <= range + 0.02f)
+            {
+                Vector3 onFace = origin + forward * t;
+                if (IsPointOnFace(onFace, faceCenter, faceNormal))
+                {
+                    contact = onFace;
+                    return true;
+                }
+            }
+        }
+
+        float halfAngle = spotAngleDegrees * 0.5f + 0.5f;
+        float bestDist = float.MaxValue;
+        bool found = false;
+        Vector3 best = default;
+
+        Consider(faceCenter);
+        Consider(faceCenter + right * halfW);
+        Consider(faceCenter - right * halfW);
+        Consider(faceCenter + up * halfH);
+        Consider(faceCenter - up * halfH);
+        Consider(faceCenter + right * halfW + up * halfH);
+        Consider(faceCenter + right * halfW - up * halfH);
+        Consider(faceCenter - right * halfW + up * halfH);
+        Consider(faceCenter - right * halfW - up * halfH);
+
+        if (Mathf.Abs(denom) > 0.0001f)
+        {
+            float t = Vector3.Dot(faceCenter - origin, faceNormal) / denom;
+            if (t > 0f)
+            {
+                Vector3 projected = origin + forward * t;
+                Vector3 delta = projected - faceCenter;
+                float u = Mathf.Clamp(Vector3.Dot(delta, right), -halfW, halfW);
+                float v = Mathf.Clamp(Vector3.Dot(delta, up), -halfH, halfH);
+                Consider(faceCenter + right * u + up * v);
+            }
+        }
+
+        if (!found)
+            return false;
+
+        contact = best;
+        return true;
+
+        void Consider(Vector3 point)
+        {
+            Vector3 toPoint = point - origin;
+            float dist = toPoint.magnitude;
+            if (dist < 0.02f || dist > range + 0.02f)
+                return;
+            if (Vector3.Angle(forward, toPoint) > halfAngle)
+                return;
+            if (dist >= bestDist)
+                return;
+            bestDist = dist;
+            best = point;
+            found = true;
+        }
+    }
+
+    public void ApplyIncoming(Light source, Vector3 reflectedDirection, Vector3 hitPoint)
+    {
+        if (spotLight == null || source == null)
+            return;
+
+        float distance = Vector3.Distance(source.transform.position, hitPoint);
+        float falloff = useDistanceFalloff ? 1f / Mathf.Max(1f, distance * distance) : 1f;
+        float intensity = source.intensity * intensityMultiplier * falloff;
+        if (intensity < minSourceIntensity)
+        {
+            DisableReflection();
+            return;
+        }
+
+        activeSource = source.transform;
+        spotLight.enabled = true;
+        spotLight.transform.position = hitPoint + reflectedDirection * 0.05f;
+        spotLight.transform.rotation = Quaternion.LookRotation(reflectedDirection);
+        spotLight.intensity = intensity;
+        spotLight.range = spotRange;
+        spotLight.color = spotColor;
+        spotLight.spotAngle = spotAngle;
+        ApplySurfaceDisplay();
     }
 
     void ApplySurfaceDisplay()

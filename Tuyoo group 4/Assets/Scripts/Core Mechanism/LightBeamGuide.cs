@@ -133,6 +133,8 @@ public class LightBeamGuide : MonoBehaviour
                 LightBeamGuide guide = light.gameObject.AddComponent<LightBeamGuide>();
                 guide.previewMirrorIfMissing = true;
             }
+            if (light.GetComponent<LightPathBeam>() == null)
+                light.gameObject.AddComponent<LightPathBeam>();
         }
     }
 
@@ -178,12 +180,9 @@ public class LightBeamGuide : MonoBehaviour
 
     void Start()
     {
-        // Every mirror has created its reflection light in Awake by now.
-        if (!showMirrorBeam || owningMirror != null)
-            return;
-
-        foreach (MirrorReflection mirror in Object.FindObjectsByType<MirrorReflection>(FindObjectsInactive.Include))
-            AttachMirrorGuide(mirror);
+        // Reflected cones are no longer drawn. LightPathBeam shows the bounce
+        // chain as a single readable line instead of extra flashlight cones
+        // leaving each mirror.
     }
 
     MirrorReflection FindOwningMirror()
@@ -221,7 +220,8 @@ public class LightBeamGuide : MonoBehaviour
     {
         if (sourceLight == null ||
             !sourceLight.enabled ||
-            (owningMirror != null && !owningMirror.displayReflectedBeam))
+            (owningMirror != null && !owningMirror.displayReflectedBeam) ||
+            (owningMirror != null && LightPathBeam.Instance != null))
         {
             SetVisible(beamRenderer, false);
             return;

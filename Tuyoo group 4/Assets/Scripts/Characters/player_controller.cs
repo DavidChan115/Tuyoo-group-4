@@ -73,15 +73,20 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // --- Raw input ---
-        horizontalInput = Input.GetAxis("Horizontal");
-        verticalInput = Input.GetAxis("Vertical");
+        // GetAxis eases back to zero after the key is released, so the
+        // character keeps walking for a few frames. GetAxisRaw is -1, 0, or 1
+        // on the same frame the key goes up.
+        horizontalInput = Input.GetAxisRaw("Horizontal");
+        verticalInput = Input.GetAxisRaw("Vertical");
 
         if (Mathf.Abs(horizontalInput) < 0.1f) horizontalInput = 0f;
         if (Mathf.Abs(verticalInput) < 0.1f) verticalInput = 0f;
 
         // --- Ground check ---
         CheckGrounded();
+
+        if (isGrounded && horizontalInput == 0f && verticalInput == 0f)
+            rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
 
         // --- Jump (disabled while pushing) ---
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded && !isPushing)

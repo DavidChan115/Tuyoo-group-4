@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8440670060951193381}
   - component: {fileID: 999967016681308526}
   - component: {fileID: 6008543187605541854}
+  - component: {fileID: 8795231353022591984}
   m_Layer: 0
   m_Name: Spot Light
   m_TagString: Player
@@ -180,6 +181,25 @@ MonoBehaviour:
   occludeWithLightShadows: 1
   previewMirrorIfMissing: 0
   beamShader: {fileID: 4800000, guid: 979f330e23592ec499fef201eff6bcfe, type: 3}
+--- !u!114 &8795231353022591984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 397315998998954565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36c6e3d2bfe500241a89979eefe6d473, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightPathBeam
+  maxBounces: 6
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  beamColor: {r: 1, g: 0.78, b: 0.35, a: 1}
+  beamWidth: 0.16
+  beamIntensity: 2.4
 --- !u!1 &469151059955403259
 GameObject:
   m_ObjectHideFlags: 0

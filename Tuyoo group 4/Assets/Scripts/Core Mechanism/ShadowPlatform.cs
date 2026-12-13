@@ -254,6 +254,11 @@ public class ShadowPlatform : MonoBehaviour
         {
             if (light == null || !light.enabled) continue;
 
+            // Once a mirror is in the path, ignore cone overlap. The bridge
+            // exists only when this light's beam ray hits the shadow object.
+            if (LightPathBeam.Instance != null && !LightPathBeam.Instance.AllowsShadow(light, shadowCaster))
+                continue;
+
             Vector3 lightPos = light.transform.position;
 
             Vector3 obstacleCenter = new Vector3(objCenterXZ.x, (objBottomY + objTopY) / 2f, objCenterXZ.z);
