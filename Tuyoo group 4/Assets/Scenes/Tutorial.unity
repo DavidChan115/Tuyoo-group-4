@@ -526,6 +526,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pause Menu Canva
       objectReference: {fileID: 0}
+    - target: {fileID: 4501389009523458796, guid: 79cde651baf242c478a78b6dc2e5d0e3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3506,7 +3510,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 48.468582, y: 23.6}
+  m_AnchoredPosition: {x: 63, y: 5}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &791273796
@@ -3529,10 +3533,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: " \nUse shadow to reach \nthe other side"
+  m_text: Form a path with light and shadow
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 305926c50d8079549ac058fb9205a5e1, type: 2}
+  m_sharedMaterial: {fileID: 6265547152117120502, guid: 305926c50d8079549ac058fb9205a5e1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3556,8 +3560,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
-  m_fontSizeBase: 30
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5477,7 +5481,7 @@ RectTransform:
   m_GameObject: {fileID: 1212375626}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.0066158, y: 1.5722321, z: 1}
+  m_LocalScale: {x: 1.3330406, y: 2.990927, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1975793654}
@@ -5485,7 +5489,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -15.099976, y: -177.5}
+  m_AnchoredPosition: {x: -36, y: -293}
   m_SizeDelta: {x: 420, y: 120}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1212375628
@@ -6138,7 +6142,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 48.468582, y: 23.600002}
+  m_AnchoredPosition: {x: 56, y: 29}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1380878841
@@ -6163,8 +6167,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Mission : \n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 305926c50d8079549ac058fb9205a5e1, type: 2}
+  m_sharedMaterial: {fileID: 6265547152117120502, guid: 305926c50d8079549ac058fb9205a5e1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6723,7 +6727,7 @@ RectTransform:
   m_GameObject: {fileID: 1559809353}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.0066158, y: 1.5722321, z: 1}
+  m_LocalScale: {x: 1.333766, y: 2.1762836, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 791273795}
@@ -6732,7 +6736,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -15.099976, y: -10.900024}
+  m_AnchoredPosition: {x: -35, y: -27}
   m_SizeDelta: {x: 420, y: 100}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1559809355
@@ -8238,8 +8242,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 305926c50d8079549ac058fb9205a5e1, type: 2}
+  m_sharedMaterial: {fileID: 6265547152117120502, guid: 305926c50d8079549ac058fb9205a5e1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8944,6 +8948,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Level Half Completed Canva
       objectReference: {fileID: 0}
+    - target: {fileID: 6418094994336162407, guid: 766c816938e2f2a4d99d1c0c95c79db5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6699010855980257828, guid: 766c816938e2f2a4d99d1c0c95c79db5, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -9037,26 +9045,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2934406611987066355, guid: 5a6f1e02e3279f24586e069e284b7bb1, type: 3}
-      propertyPath: m_fontStyle
-      value: 33
-      objectReference: {fileID: 0}
-    - target: {fileID: 3016540475480057855, guid: 5a6f1e02e3279f24586e069e284b7bb1, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3016540475480057855, guid: 5a6f1e02e3279f24586e069e284b7bb1, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3016540475480057855, guid: 5a6f1e02e3279f24586e069e284b7bb1, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3016540475480057855, guid: 5a6f1e02e3279f24586e069e284b7bb1, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 377
-      objectReference: {fileID: 0}
     - target: {fileID: 7252603773900622680, guid: 5a6f1e02e3279f24586e069e284b7bb1, type: 3}
       propertyPath: m_Pivot.x
       value: 0

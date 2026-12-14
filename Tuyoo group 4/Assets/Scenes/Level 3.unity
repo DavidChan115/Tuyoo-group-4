@@ -1112,7 +1112,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521492761992257687, guid: 3d5cda96653e0024cb7916ce76df686f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -45.02732
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5521492761992257687, guid: 3d5cda96653e0024cb7916ce76df686f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1132,11 +1132,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521492761992257687, guid: 3d5cda96653e0024cb7916ce76df686f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 17.36608
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5521492761992257687, guid: 3d5cda96653e0024cb7916ce76df686f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.04
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5521492761992257687, guid: 3d5cda96653e0024cb7916ce76df686f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1153,6 +1153,10 @@ PrefabInstance:
     - target: {fileID: 7448709188308790145, guid: 3d5cda96653e0024cb7916ce76df686f, type: 3}
       propertyPath: m_Name
       value: Death Screen Canva
+      objectReference: {fileID: 0}
+    - target: {fileID: 7448709188308790145, guid: 3d5cda96653e0024cb7916ce76df686f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4794,26 +4798,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2934406611987066355, guid: 5a6f1e02e3279f24586e069e284b7bb1, type: 3}
-      propertyPath: m_fontStyle
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3016540475480057855, guid: 5a6f1e02e3279f24586e069e284b7bb1, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3016540475480057855, guid: 5a6f1e02e3279f24586e069e284b7bb1, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3016540475480057855, guid: 5a6f1e02e3279f24586e069e284b7bb1, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3016540475480057855, guid: 5a6f1e02e3279f24586e069e284b7bb1, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 377
-      objectReference: {fileID: 0}
     - target: {fileID: 7252603773900622680, guid: 5a6f1e02e3279f24586e069e284b7bb1, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -10443,6 +10427,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Level Half Completed Canva
       objectReference: {fileID: 0}
+    - target: {fileID: 6418094994336162407, guid: 766c816938e2f2a4d99d1c0c95c79db5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6699010855980257828, guid: 766c816938e2f2a4d99d1c0c95c79db5, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -10476,6 +10464,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6699010855980257828, guid: 766c816938e2f2a4d99d1c0c95c79db5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6699010855980257828, guid: 766c816938e2f2a4d99d1c0c95c79db5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6699010855980257828, guid: 766c816938e2f2a4d99d1c0c95c79db5, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6699010855980257828, guid: 766c816938e2f2a4d99d1c0c95c79db5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -10485,7 +10485,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6699010855980257828, guid: 766c816938e2f2a4d99d1c0c95c79db5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -18.87499
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6699010855980257828, guid: 766c816938e2f2a4d99d1c0c95c79db5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -10505,7 +10505,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6699010855980257828, guid: 766c816938e2f2a4d99d1c0c95c79db5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.75968
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6699010855980257828, guid: 766c816938e2f2a4d99d1c0c95c79db5, type: 3}
       propertyPath: m_AnchoredPosition.y
