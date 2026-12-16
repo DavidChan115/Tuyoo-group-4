@@ -56,6 +56,11 @@ public class ShadowPlatform : MonoBehaviour
     private GameObject platformChild;
     private Mesh shadowMesh;
     private MeshCollider meshCollider;
+
+    public bool OwnsCollider(Collider other)
+    {
+        return other != null && meshCollider != null && other == meshCollider;
+    }
     private MeshRenderer meshRenderer;
     private MeshFilter meshFilter;
 

@@ -26,9 +26,12 @@ public class SceneTransition : MonoBehaviour
     public float holdDuration = 2f;
     public float fadeOutDuration = 1f;
 
+    const float ButtonFadeDuration = 0.8f;
+
     private Canvas canvas;
     private Image blackOverlay;
     private TextMeshProUGUI levelText;
+    private bool fading;
 
     void Awake()
     {
@@ -109,6 +112,49 @@ public class SceneTransition : MonoBehaviour
     public void TransitionToScene(string sceneName, string levelDisplayName)
     {
         StartCoroutine(Transition(ResolveSceneName(sceneName), levelDisplayName));
+    }
+
+    // Darkens the screen over 0.8s, then runs the scene change or quit.
+    // revealAfter clears the black once a new scene is loaded. Quit leaves the screen black.
+    public void FadeOutThen(System.Action next, bool revealAfter = true)
+    {
+        if (fading)
+            return;
+
+        StartCoroutine(FadeOut(next, revealAfter));
+    }
+
+    IEnumerator FadeOut(System.Action next, bool revealAfter)
+    {
+        fading = true;
+        canvas.gameObject.SetActive(true);
+        levelText.color = new Color(1f, 1f, 1f, 0f);
+        blackOverlay.color = new Color(0f, 0f, 0f, 0f);
+
+        float elapsed = 0f;
+        while (elapsed < ButtonFadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / ButtonFadeDuration);
+            blackOverlay.color = new Color(0f, 0f, 0f, t);
+            yield return null;
+        }
+
+        blackOverlay.color = Color.black;
+        if (next != null)
+            next();
+
+        if (revealAfter)
+        {
+            // LoadScene switches scenes after this frame is drawn. Keep the
+            // cover up through that draw so the old screen cannot flash through.
+            yield return null;
+            yield return null;
+            blackOverlay.color = Color.clear;
+            canvas.gameObject.SetActive(false);
+        }
+
+        fading = false;
     }
 
     IEnumerator Transition(string sceneName, string displayName)

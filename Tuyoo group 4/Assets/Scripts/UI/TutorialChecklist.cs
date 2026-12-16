@@ -54,10 +54,17 @@ public class TutorialChecklist : MonoBehaviour
             return;
         }
 
-        foreach (var task in tasks)
-            task.pressedKeys = new HashSet<KeyCode>();
+        if (tasks != null)
+        {
+            foreach (var task in tasks)
+            {
+                if (task != null)
+                    task.pressedKeys = new HashSet<KeyCode>();
+            }
+        }
 
         currentTaskIndex = 0;
+        SkipTasksWithoutKeys();
 
         // Force-overwrite any placeholder text in the TMP component
         // with the Inspector-defined display strings.
@@ -66,13 +73,29 @@ public class TutorialChecklist : MonoBehaviour
 
     void Update()
     {
-        if (allTasksDone || currentTaskIndex >= tasks.Length) return;
+        if (allTasksDone || tasks == null || currentTaskIndex >= tasks.Length)
+            return;
+
+        SkipTasksWithoutKeys();
+        if (currentTaskIndex >= tasks.Length)
+        {
+            CompleteChecklist();
+            return;
+        }
 
         TutorialTask currentTask = tasks[currentTaskIndex];
+        if (currentTask.pressedKeys == null)
+            currentTask.pressedKeys = new HashSet<KeyCode>();
+
+        int requiredCount = 0;
         bool anyKeyPressed = false;
 
         foreach (KeyCode key in currentTask.requiredKeys)
         {
+            if (key == KeyCode.None)
+                continue;
+
+            requiredCount++;
             if (!currentTask.pressedKeys.Contains(key) && Input.GetKeyDown(key))
             {
                 currentTask.pressedKeys.Add(key);
@@ -80,18 +103,46 @@ public class TutorialChecklist : MonoBehaviour
             }
         }
 
-        if (anyKeyPressed && currentTask.pressedKeys.Count >= currentTask.requiredKeys.Length)
+        if (anyKeyPressed && currentTask.pressedKeys.Count >= requiredCount)
         {
             currentTask.isComplete = true;
             currentTaskIndex++;
+            SkipTasksWithoutKeys();
             UpdateDisplay();
 
-            if (currentTaskIndex >= tasks.Length && hideOnCompletion)
-            {
-                allTasksDone = true;
-                checklistPanel.SetActive(false);
-            }
+            if (currentTaskIndex >= tasks.Length)
+                CompleteChecklist();
         }
+    }
+
+    void SkipTasksWithoutKeys()
+    {
+        if (tasks == null)
+            return;
+
+        while (currentTaskIndex < tasks.Length && !HasRequiredKeys(tasks[currentTaskIndex]))
+            currentTaskIndex++;
+    }
+
+    static bool HasRequiredKeys(TutorialTask task)
+    {
+        if (task == null || task.requiredKeys == null)
+            return false;
+
+        foreach (KeyCode key in task.requiredKeys)
+        {
+            if (key != KeyCode.None)
+                return true;
+        }
+
+        return false;
+    }
+
+    void CompleteChecklist()
+    {
+        allTasksDone = true;
+        if (hideOnCompletion && checklistPanel != null)
+            checklistPanel.SetActive(false);
     }
 
     void UpdateDisplay()
