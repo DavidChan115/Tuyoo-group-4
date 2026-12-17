@@ -637,7 +637,7 @@ GameObject:
   - component: {fileID: 110858824}
   - component: {fileID: 110858823}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Frame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -960,7 +960,7 @@ GameObject:
   - component: {fileID: 165512567}
   - component: {fileID: 165512566}
   m_Layer: 0
-  m_Name: ground 1
+  m_Name: Ground 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1058,20 +1058,20 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 466735342}
-  - {fileID: 370348544}
   - {fileID: 1857192441}
   - {fileID: 2057865506}
-  - {fileID: 925054788}
   - {fileID: 1303889031}
   - {fileID: 1078973933}
   - {fileID: 1269526070}
   - {fileID: 1798443475}
+  - {fileID: 925054788}
   - {fileID: 559420589}
   - {fileID: 439877161}
   - {fileID: 375824045}
   - {fileID: 321593702}
   - {fileID: 1207932267}
   - {fileID: 676400991}
+  - {fileID: 370348544}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0.358, y: 0, z: 0}
 --- !u!4 &190033337 stripped
@@ -1424,7 +1424,7 @@ GameObject:
   - component: {fileID: 242563565}
   - component: {fileID: 242563564}
   m_Layer: 0
-  m_Name: ground 2
+  m_Name: Ground 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5060,7 +5060,7 @@ GameObject:
   - component: {fileID: 1046182824}
   - component: {fileID: 1046182823}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Frame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6644,7 +6644,7 @@ GameObject:
   - component: {fileID: 1523606600}
   - component: {fileID: 1523606604}
   m_Layer: 0
-  m_Name: Cylinder
+  m_Name: Shadow Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6866,7 +6866,7 @@ GameObject:
   - component: {fileID: 1559809355}
   - component: {fileID: 1559809357}
   m_Layer: 5
-  m_Name: Panel
+  m_Name: Mission Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7731,7 +7731,7 @@ GameObject:
   - component: {fileID: 1851098225}
   - component: {fileID: 1851098224}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Collision Box
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8269,7 +8269,7 @@ GameObject:
   - component: {fileID: 1914796051}
   - component: {fileID: 1914796050}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Frame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9756,7 +9756,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2555742138063382894, guid: 1264fde20f005134498beb2e3af2fa71, type: 3}
       propertyPath: m_Name
-      value: player
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 3497879195791072456, guid: 1264fde20f005134498beb2e3af2fa71, type: 3}
       propertyPath: m_IsActive
@@ -9875,32 +9875,32 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 330585546}
-  - {fileID: 410087041}
-  - {fileID: 6011159423072173811}
   - {fileID: 7918297323746774338}
+  - {fileID: 330585546}
+  - {fileID: 7089681004696430422}
+  - {fileID: 410087041}
   - {fileID: 165512569}
   - {fileID: 242563567}
   - {fileID: 1523606603}
+  - {fileID: 8571897311339792736}
   - {fileID: 2274825031085296648}
   - {fileID: 3117079664051239355}
-  - {fileID: 264092250}
-  - {fileID: 8571897311339792736}
+  - {fileID: 1574102455}
+  - {fileID: 1586658300}
+  - {fileID: 1410108196}
+  - {fileID: 893845476}
+  - {fileID: 6011159423072173811}
+  - {fileID: 7684783646433357036}
+  - {fileID: 388640116}
   - {fileID: 4450126875533975704}
   - {fileID: 2696627600815739235}
   - {fileID: 526895158439121251}
-  - {fileID: 5850016471891496256}
   - {fileID: 96220809}
-  - {fileID: 7089681004696430422}
+  - {fileID: 3448753711934085586}
+  - {fileID: 264092250}
   - {fileID: 308533555827716621}
   - {fileID: 5005948861771396804}
   - {fileID: 5922131038861745623}
-  - {fileID: 1586658300}
-  - {fileID: 1041234470}
-  - {fileID: 7684783646433357036}
-  - {fileID: 1410108196}
-  - {fileID: 893845476}
-  - {fileID: 1574102455}
-  - {fileID: 3448753711934085586}
   - {fileID: 376074501}
-  - {fileID: 388640116}
+  - {fileID: 5850016471891496256}
+  - {fileID: 1041234470}

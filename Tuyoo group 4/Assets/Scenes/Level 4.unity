@@ -954,7 +954,7 @@ GameObject:
   - component: {fileID: 138075133}
   - component: {fileID: 138075132}
   m_Layer: 7
-  m_Name: Cylinder (1)
+  m_Name: Shadow Platform 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1325,7 +1325,7 @@ GameObject:
   - component: {fileID: 166528330}
   - component: {fileID: 166528329}
   m_Layer: 0
-  m_Name: music
+  m_Name: Music
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1659,7 +1659,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2555742138063382894, guid: 1264fde20f005134498beb2e3af2fa71, type: 3}
       propertyPath: m_Name
-      value: player
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 2928658248881311546, guid: 1264fde20f005134498beb2e3af2fa71, type: 3}
       propertyPath: m_TagString
@@ -5680,7 +5680,7 @@ GameObject:
   - component: {fileID: 699470439}
   - component: {fileID: 699470438}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Movable Shadow 5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6137,7 +6137,7 @@ GameObject:
   - component: {fileID: 754926513}
   - component: {fileID: 754926512}
   m_Layer: 0
-  m_Name: Cube (1)
+  m_Name: Movable Shadow 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6821,7 +6821,7 @@ GameObject:
   - component: {fileID: 814970992}
   - component: {fileID: 814970991}
   m_Layer: 0
-  m_Name: Cylinder
+  m_Name: Shadow Platform 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6837,7 +6837,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8474e809961be584f840ebdcef4855e4, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::ShadowPlatform
   lights:
   - {fileID: 174641284}
@@ -8051,7 +8051,7 @@ GameObject:
   - component: {fileID: 1045354951}
   - component: {fileID: 1045354950}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Movable Shadow 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10080,7 +10080,7 @@ GameObject:
   - component: {fileID: 1284187946}
   - component: {fileID: 1284187945}
   m_Layer: 0
-  m_Name: Image
+  m_Name: Frame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10492,7 +10492,7 @@ GameObject:
   - component: {fileID: 1320232085}
   - component: {fileID: 1320232084}
   m_Layer: 0
-  m_Name: Cube (2)
+  m_Name: Movable Shadow 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10694,7 +10694,7 @@ GameObject:
   - component: {fileID: 1322827885}
   - component: {fileID: 1322827887}
   m_Layer: 0
-  m_Name: Collectable1 (1)
+  m_Name: Collectable 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12242,7 +12242,7 @@ GameObject:
   - component: {fileID: 1517815146}
   - component: {fileID: 1517815145}
   m_Layer: 0
-  m_Name: rr
+  m_Name: Long Block
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14021,7 +14021,7 @@ GameObject:
   - component: {fileID: 1707278841}
   - component: {fileID: 1707278840}
   m_Layer: 0
-  m_Name: Cube (3)
+  m_Name: Movable Shadow 4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15749,7 +15749,7 @@ GameObject:
   - component: {fileID: 1996155135}
   - component: {fileID: 1996155143}
   m_Layer: 0
-  m_Name: Collectable1 (2)
+  m_Name: Collectable 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16311,7 +16311,7 @@ GameObject:
   - component: {fileID: 2114158816}
   - component: {fileID: 2114158815}
   m_Layer: 0
-  m_Name: MUSIC
+  m_Name: Music
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16510,13 +16510,10 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 174641283}
   - {fileID: 1939850695}
+  - {fileID: 653996029}
   - {fileID: 453176702}
-  - {fileID: 1074131555}
-  - {fileID: 1045354956}
-  - {fileID: 166528330}
-  - {fileID: 754926518}
-  - {fileID: 1320232090}
   - {fileID: 1583843730}
   - {fileID: 1197284873}
   - {fileID: 1722876677}
@@ -16524,37 +16521,30 @@ SceneRoots:
   - {fileID: 398576737}
   - {fileID: 49203644}
   - {fileID: 706392896}
-  - {fileID: 1707278846}
-  - {fileID: 174641283}
-  - {fileID: 459698904}
-  - {fileID: 753103928}
-  - {fileID: 1802041743}
-  - {fileID: 1141658667}
-  - {fileID: 112628272}
-  - {fileID: 1741539616}
-  - {fileID: 1753513013}
-  - {fileID: 1660841002}
-  - {fileID: 418890852}
-  - {fileID: 1266818252}
-  - {fileID: 1128845258}
-  - {fileID: 595659978}
-  - {fileID: 806890726}
-  - {fileID: 643636024}
   - {fileID: 1571017593}
-  - {fileID: 1996155142}
-  - {fileID: 1322827884}
+  - {fileID: 643636024}
+  - {fileID: 806890726}
+  - {fileID: 1045354956}
+  - {fileID: 754926518}
+  - {fileID: 1320232090}
+  - {fileID: 1707278846}
+  - {fileID: 699470444}
   - {fileID: 138075137}
   - {fileID: 814970995}
-  - {fileID: 653996029}
-  - {fileID: 1553160473}
   - {fileID: 1575568068}
   - {fileID: 1021749368}
   - {fileID: 462164366}
   - {fileID: 1092049189}
   - {fileID: 216930155}
-  - {fileID: 699470444}
-  - {fileID: 384611648}
+  - {fileID: 1996155142}
+  - {fileID: 1322827884}
+  - {fileID: 753103928}
+  - {fileID: 1802041743}
+  - {fileID: 1293341815}
   - {fileID: 346202547}
+  - {fileID: 9247102}
+  - {fileID: 1582985984}
+  - {fileID: 112628272}
   - {fileID: 338916530}
   - {fileID: 345181554}
   - {fileID: 1388667216}
@@ -16581,18 +16571,14 @@ SceneRoots:
   - {fileID: 1995805625}
   - {fileID: 1477509734}
   - {fileID: 475281825}
-  - {fileID: 1962576041}
   - {fileID: 417425305}
   - {fileID: 877533684}
-  - {fileID: 9247102}
   - {fileID: 971682727}
   - {fileID: 1880855311}
   - {fileID: 1422657404}
   - {fileID: 797100951}
   - {fileID: 575499949}
   - {fileID: 2061227271}
-  - {fileID: 1293341815}
-  - {fileID: 1582985984}
   - {fileID: 761176587}
   - {fileID: 1751904800}
   - {fileID: 520199135}
@@ -16601,6 +16587,7 @@ SceneRoots:
   - {fileID: 1721903096}
   - {fileID: 1686778547}
   - {fileID: 609292754}
+  - {fileID: 1962576041}
   - {fileID: 779734131}
   - {fileID: 225573737}
   - {fileID: 683480263}
@@ -16610,6 +16597,19 @@ SceneRoots:
   - {fileID: 2116898395}
   - {fileID: 2090777721}
   - {fileID: 506793643}
-  - {fileID: 1517815148}
-  - {fileID: 2114158816}
+  - {fileID: 1141658667}
+  - {fileID: 384611648}
   - {fileID: 1002156833}
+  - {fileID: 1753513013}
+  - {fileID: 418890852}
+  - {fileID: 1266818252}
+  - {fileID: 1128845258}
+  - {fileID: 595659978}
+  - {fileID: 1074131555}
+  - {fileID: 166528330}
+  - {fileID: 459698904}
+  - {fileID: 1741539616}
+  - {fileID: 1553160473}
+  - {fileID: 2114158816}
+  - {fileID: 1660841002}
+  - {fileID: 1517815148}
