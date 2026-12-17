@@ -43,6 +43,7 @@ public class PushableObject : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
+        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
         rb.isKinematic = true;
         rb.useGravity = false;
 
@@ -100,6 +101,10 @@ public class PushableObject : MonoBehaviour
     {
         if (playerController == null)
             return Vector3.Distance(transform.position, playerTransform.position) <= proximityDistance;
+
+        // Switched off on death; its last grab target would otherwise keep the prompt up.
+        if (!playerController.isActiveAndEnabled)
+            return false;
 
         GameObject nearest = playerController.NearestPushable;
         return nearest != null && (nearest == gameObject || nearest.transform.IsChildOf(transform));

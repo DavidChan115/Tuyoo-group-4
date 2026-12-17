@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 92b02e87b3d689c41bb98ba5f36a84c9
+AssetOrigin:
+  serializedVersion: 1
+  productId: 355392
+  packageName: Pixel Art UI Kit - Fantasy Game Interface
+  packageVersion: 1.0.0
+  assetPath: Assets/KissMyAssets/Pixel Art UI Kit - Fantasy Game Interface/Sprites/1_Buttons/Frames/Sprite_Frame_FrameLight.png
+  uploadId: 848338
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -61,7 +68,7 @@ TextureImporter:
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 32
-  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteBorder: {x: 12, y: 12, z: 12, w: 12}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -258,10 +265,3 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 355392
-  packageName: Pixel Art UI Kit - Fantasy Game Interface
-  packageVersion: 1.0.0
-  assetPath: Assets/KissMyAssets/Pixel Art UI Kit - Fantasy Game Interface/Sprites/1_Buttons/Frames/Sprite_Frame_FrameLight.png
-  uploadId: 848338

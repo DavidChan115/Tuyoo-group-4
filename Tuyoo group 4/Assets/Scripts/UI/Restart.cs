@@ -17,9 +17,12 @@ public class RespawnOnFall : MonoBehaviour
     private Vector3 initialPosition;
     private Quaternion initialRotation;
     private bool isDead;
+    const float DeathFadeDuration = 0.5f;
+
     private GameObject deathCanvas;
     private GameObject deadPlayer;
-    private Behaviour cinemachineBrain;
+    private CanvasGroup deathFade;
+    private float deathFadeElapsed = -1f;
 
     void Start()
     {
@@ -30,6 +33,10 @@ public class RespawnOnFall : MonoBehaviour
         }
 
         SetupDeathUI();
+
+        PlayerController player = FindObjectOfType<PlayerController>();
+        if (player != null)
+            DeathOverheadCamera.Ensure(player.transform);
     }
 
     void OnTriggerEnter(Collider other)
@@ -40,31 +47,75 @@ public class RespawnOnFall : MonoBehaviour
 
     void Die(GameObject player)
     {
+        if (DeathScreenActive)
+            return;
+
         isDead = true;
         deadPlayer = player;
 
         PlayerController controller = player.GetComponent<PlayerController>();
-        if (controller != null) controller.enabled = false;
+        if (controller == null)
+            controller = player.GetComponentInParent<PlayerController>();
 
-        Rigidbody rb = player.GetComponent<Rigidbody>();
+        if (controller != null)
+        {
+            controller.ReleaseHeldObject();
+            controller.enabled = false;
+        }
+
+        Transform body = controller != null ? controller.transform : player.transform;
+        Rigidbody rb = body.GetComponent<Rigidbody>();
         if (rb != null)
         {
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            rb.isKinematic = true;
+            rb.isKinematic = false;
+            rb.useGravity = true;
+        }
+
+        Collider voidCollider = GetComponent<Collider>();
+        if (voidCollider != null)
+        {
+            foreach (Collider bodyCollider in body.GetComponentsInChildren<Collider>())
+                Physics.IgnoreCollision(bodyCollider, voidCollider, true);
         }
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        cinemachineBrain = Camera.main?.GetComponent("CinemachineBrain") as Behaviour;
-        if (cinemachineBrain != null)
-            cinemachineBrain.enabled = false;
-
-        Time.timeScale = 0f;
+        DeathOverheadCamera.Ensure(body);
+        DeathOverheadCamera.Instance.TakeOver();
 
         DeathScreenActive = true;
+        BeginDeathFade();
+    }
+
+    void Update()
+    {
+        if (deathFadeElapsed < 0f || deathFade == null)
+            return;
+
+        deathFadeElapsed += Time.deltaTime;
+        float blend = Mathf.Clamp01(deathFadeElapsed / DeathFadeDuration);
+        deathFade.alpha = blend;
+        if (blend < 1f)
+            return;
+
+        deathFade.alpha = 1f;
+        deathFade.interactable = true;
+        deathFade.blocksRaycasts = true;
+        deathFadeElapsed = -1f;
+    }
+
+    void BeginDeathFade()
+    {
         deathCanvas.SetActive(true);
+        deathFade = deathCanvas.GetComponent<CanvasGroup>();
+        if (deathFade == null)
+            deathFade = deathCanvas.AddComponent<CanvasGroup>();
+
+        deathFade.alpha = 0f;
+        deathFade.interactable = false;
+        deathFade.blocksRaycasts = false;
+        deathFadeElapsed = 0f;
     }
 
 
@@ -75,13 +126,14 @@ public class RespawnOnFall : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
-    public void ExitGame()
+    public void ReturnToMainMenu()
     {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
+        SceneTransition.Instance.FadeOutThen(() =>
+        {
+            Time.timeScale = 1f;
+            DeathScreenActive = false;
+            SceneManager.LoadScene("MainMenuScene");
+        });
     }
 
     public void TryAgain()
@@ -125,7 +177,7 @@ public class RespawnOnFall : MonoBehaviour
 
         Transform exitGame = canvas.transform.Find("ExitGameButton");
         if (exitGame != null)
-            exitGame.GetComponent<Button>()?.onClick.AddListener(ExitGame);
+            exitGame.GetComponent<Button>()?.onClick.AddListener(ReturnToMainMenu);
     }
 
     void EnsureEventSystem()
@@ -170,7 +222,7 @@ public class RespawnOnFall : MonoBehaviour
         textRect.anchoredPosition = new Vector2(0, 60);
 
         BuildDeathButton(panel.transform, "TryAgainButton", "Try Again", new Vector2(0, -10), TryAgain);
-        BuildDeathButton(panel.transform, "ExitGameButton", "Exit Game", new Vector2(0, -90), ExitGame);
+        BuildDeathButton(panel.transform, "ExitGameButton", "So be it...", new Vector2(0, -90), ReturnToMainMenu);
     }
 
     void BuildDeathButton(Transform parent, string name, string label, Vector2 position, UnityAction action)

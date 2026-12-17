@@ -70,6 +70,9 @@ public class FinishTrigger : MonoBehaviour
 
         Button nextBtn = panel.Find("NextLevelButton")?.GetComponent<Button>();
         if (nextBtn != null) nextBtn.onClick.AddListener(NextLevel);
+
+        Button menuBtn = panel.Find("ReturnToMenuButton")?.GetComponent<Button>();
+        if (menuBtn != null) menuBtn.onClick.AddListener(ReturnToMainMenu);
     }
 
     void OnTriggerEnter(Collider other)
@@ -137,7 +140,23 @@ public class FinishTrigger : MonoBehaviour
 
     public void Retry()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        int sceneIndex = SceneManager.GetActiveScene().buildIndex;
+        SceneTransition.Instance.FadeOutThen(() =>
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(sceneIndex);
+        });
+    }
+
+    public void ReturnToMainMenu()
+    {
+        SceneTransition.Instance.FadeOutThen(() =>
+        {
+            Time.timeScale = 1f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            SceneManager.LoadScene("MainMenuScene");
+        });
     }
 
     public void NextLevel()
@@ -188,6 +207,7 @@ public class FinishTrigger : MonoBehaviour
 
         BuildButton(panel.transform, "RetryButton", "Retry", new Vector2(-110, -40), Retry);
         BuildButton(panel.transform, "NextLevelButton", "Next Level", new Vector2(110, -40), NextLevel);
+        BuildButton(panel.transform, "ReturnToMenuButton", "Return to Menu", new Vector2(0, -110), ReturnToMainMenu);
     }
 
     void BuildButton(Transform parent, string name, string label, Vector2 position, UnityAction action)

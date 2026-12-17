@@ -55,7 +55,7 @@ public class StandHereMarker : MonoBehaviour
         if (prompt == null)
             return;
 
-        bool show = player != null && lookTarget != null
+        bool show = player != null && player.isActiveAndEnabled && lookTarget != null
                     && (heldLight == null || heldLight.IsHeld)
                     && IsStandingOnMarker()
                     && IsFacingTarget();

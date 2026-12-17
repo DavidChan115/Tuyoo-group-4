@@ -91,17 +91,35 @@ public class PauseMenu : MonoBehaviour
 
     public void RestartScene()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        int sceneIndex = SceneManager.GetActiveScene().buildIndex;
+        SceneTransition.Instance.FadeOutThen(() =>
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(sceneIndex);
+        });
+    }
+
+    public void ReturnToMainMenu()
+    {
+        SceneTransition.Instance.FadeOutThen(() =>
+        {
+            Time.timeScale = 1f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            SceneManager.LoadScene("MainMenuScene");
+        });
     }
 
     public void ExitGame()
     {
+        SceneTransition.Instance.FadeOutThen(() =>
+        {
 #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
+            UnityEditor.EditorApplication.isPlaying = false;
 #else
-        Application.Quit();
+            Application.Quit();
 #endif
+        }, false);
     }
 
     void SetupPauseUI()
@@ -135,6 +153,10 @@ public class PauseMenu : MonoBehaviour
         Transform restartBtn = canvas.transform.Find("RestartButton");
         if (restartBtn != null)
             restartBtn.GetComponent<Button>()?.onClick.AddListener(RestartScene);
+
+        Transform menuBtn = canvas.transform.Find("ReturnToMenuButton");
+        if (menuBtn != null)
+            menuBtn.GetComponent<Button>()?.onClick.AddListener(ReturnToMainMenu);
 
         Transform exitBtn = canvas.transform.Find("ExitButton");
         if (exitBtn != null)
@@ -176,7 +198,8 @@ public class PauseMenu : MonoBehaviour
 
         BuildPauseButton(panel.transform, "ResumeButton", "Resume", new Vector2(0, 20), ResumeGame);
         BuildPauseButton(panel.transform, "RestartButton", "Restart", new Vector2(0, -50), RestartScene);
-        BuildPauseButton(panel.transform, "ExitButton", "Exit Game", new Vector2(0, -120), ExitGame);
+        BuildPauseButton(panel.transform, "ReturnToMenuButton", "Return to Menu", new Vector2(0, -120), ReturnToMainMenu);
+        BuildPauseButton(panel.transform, "ExitButton", "Exit Game", new Vector2(0, -190), ExitGame);
     }
 
     void BuildPauseButton(Transform parent, string name, string label, Vector2 position, UnityAction action)
