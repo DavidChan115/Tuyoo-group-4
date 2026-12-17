@@ -41,6 +41,11 @@ public class PlayerController : MonoBehaviour
     private Collider pushedCollider;
     private GameObject nearestPushable;
 
+    public bool IsGrounded => isGrounded;
+
+    /// <summary>True while F is holding a movable object. Visuals only; movement stays in this controller.</summary>
+    public bool IsPushing => isPushing;
+
     /// <summary>The object pressing F would grab right now, or null.</summary>
     public GameObject NearestPushable => nearestPushable;
 
@@ -212,8 +217,6 @@ public class PlayerController : MonoBehaviour
             Vector3 resolvedPos = ResolvePushPosition(targetPos);
             KeepPlayerBehindBlockedObject(targetPos, resolvedPos);
 
-            pushedRb.linearVelocity = Vector3.zero;
-            pushedRb.angularVelocity = Vector3.zero;
             pushedRb.MovePosition(resolvedPos);
 
             if (hitBoundary)

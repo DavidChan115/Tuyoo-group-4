@@ -151,11 +151,9 @@ public class PushableObject : MonoBehaviour
             transform.position = snapped;
         }
 
-        // Lock in place — kinematic, no gravity, no constraints needed
-        rb.isKinematic = true;
+        // Already kinematic while grabbed. Setting velocity on a kinematic body only logs a warning.
         rb.useGravity = false;
-        rb.linearVelocity = Vector3.zero;
-        rb.angularVelocity = Vector3.zero;
+        rb.isKinematic = true;
     }
 
     void ResetToStart()
