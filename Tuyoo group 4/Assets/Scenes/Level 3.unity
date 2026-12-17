@@ -7551,6 +7551,135 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 460646, guid: f2f6d8dac738ec546be396054ef0a7bd, type: 3}
   m_PrefabInstance: {fileID: 1183619378}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1193095107
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338401675404883023, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8741743972224896755, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: m_Name
+      value: Interact Prompt (Cylinder)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8982103277438672498, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1681086118}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+--- !u!1 &1193095108 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8741743972224896755, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+  m_PrefabInstance: {fileID: 1193095107}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1193095109 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2104359054912427181, guid: 34804790a264aa0448dc3feaffd40cd6, type: 3}
+  m_PrefabInstance: {fileID: 1193095107}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &1194358878
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9780,8 +9909,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0274396a9a1c9d429c3e686b8456ef3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PushableObject
-  promptRoot: {fileID: 0}
-  promptText: {fileID: 0}
+  promptRoot: {fileID: 1193095108}
+  promptText: {fileID: 1193095109}
+  promptMessage: Move Object
   proximityDistance: 3
   groundMask:
     serializedVersion: 2
@@ -13229,3 +13359,4 @@ SceneRoots:
   - {fileID: 204984322}
   - {fileID: 415073995}
   - {fileID: 1271744740}
+  - {fileID: 1193095107}

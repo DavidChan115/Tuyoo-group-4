@@ -7,6 +7,7 @@ public class PushableObject : MonoBehaviour
     [Header("Prompt")]
     [SerializeField] private GameObject promptRoot;
     [SerializeField] private TMP_Text promptText;
+    [SerializeField] private string promptMessage = "Press F to move the object";
     [SerializeField] private float proximityDistance = 3f;
 
     [Header("Ground Lock")]
@@ -25,6 +26,7 @@ public class PushableObject : MonoBehaviour
     private Rigidbody rb;
     private Collider col;
     private Transform playerTransform;
+    private PlayerController playerController;
     private Camera cachedCamera;
     private Canvas promptCanvas;
     private Vector3 startPosition;
@@ -47,17 +49,27 @@ public class PushableObject : MonoBehaviour
         startPosition = transform.position;
         startRotation = transform.rotation;
 
-        playerTransform = GameObject.FindWithTag("Player")?.transform;
+        // The player's camera and lights are also tagged Player, so a tag
+        // lookup can return one of those instead of the character.
+        playerController = FindAnyObjectByType<PlayerController>();
+        playerTransform = playerController != null ? playerController.transform : GameObject.FindWithTag("Player")?.transform;
         cachedCamera = Camera.main;
 
         if (promptRoot != null)
         {
             promptCanvas = promptRoot.GetComponent<Canvas>();
+
+            // Overlay prompts must not stay parented under this object or the
+            // editor Move gizmo (Center) jumps to screen-pixel space.
+            FloatingPrompt floating = promptRoot.GetComponent<FloatingPrompt>();
+            if (floating != null)
+                floating.SetTarget(transform);
+
             promptRoot.SetActive(false);
         }
 
         if (promptText != null)
-            promptText.text = "Press F to move the object";
+            promptText.text = promptMessage;
 
         if (constrainToGroundBounds)
             DetectGroundBounds();
@@ -73,22 +85,24 @@ public class PushableObject : MonoBehaviour
 
         if (promptRoot != null && playerTransform != null)
         {
-            bool inRange = Vector3.Distance(transform.position, playerTransform.position) <= proximityDistance;
-            if (promptRoot.activeSelf != inRange)
-                promptRoot.SetActive(inRange);
+            bool showPrompt = !isGrabbed && IsGrabbableByPlayer();
+            if (promptRoot.activeSelf != showPrompt)
+                promptRoot.SetActive(showPrompt);
         }
 
         if (!isGrabbed && transform.position.y < voidYThreshold)
             ResetToStart();
     }
 
-    void LateUpdate()
+    // Same test the player uses for F: in reach, roughly in front, and the
+    // closest pushable. Proximity is only the fallback when there is no player script.
+    bool IsGrabbableByPlayer()
     {
-        if (promptRoot != null && promptRoot.activeSelf && cachedCamera != null)
-        {
-            promptRoot.transform.rotation = Quaternion.LookRotation(
-                cachedCamera.transform.position - promptRoot.transform.position);
-        }
+        if (playerController == null)
+            return Vector3.Distance(transform.position, playerTransform.position) <= proximityDistance;
+
+        GameObject nearest = playerController.NearestPushable;
+        return nearest != null && (nearest == gameObject || nearest.transform.IsChildOf(transform));
     }
 
     void OnTriggerEnter(Collider other)

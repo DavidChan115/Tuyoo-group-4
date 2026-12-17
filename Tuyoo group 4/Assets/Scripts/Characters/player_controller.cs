@@ -41,6 +41,9 @@ public class PlayerController : MonoBehaviour
     private Collider pushedCollider;
     private GameObject nearestPushable;
 
+    /// <summary>The object pressing F would grab right now, or null.</summary>
+    public GameObject NearestPushable => nearestPushable;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -242,7 +245,9 @@ public class PlayerController : MonoBehaviour
             if (dist < closestDist)
             {
                 closestDist = dist;
-                nearestPushable = hit.gameObject;
+                // The collider can sit on a child; grabbing needs the object
+                // that owns the Rigidbody and PushableObject.
+                nearestPushable = hitRb.gameObject;
             }
         }
     }

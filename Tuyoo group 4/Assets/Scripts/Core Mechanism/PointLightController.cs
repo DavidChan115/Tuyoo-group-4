@@ -28,6 +28,9 @@ public class PointLightController : MonoBehaviour
     // instead of the player's center.
     private Vector3 recordedHeldLocalPos;
 
+    /// <summary>True while the light is in the player's hand (not dropped or flying back).</summary>
+    public bool IsHeld => isHeld && !isFlying;
+
     void Start()
     {
         light = GetComponent<Light>();
